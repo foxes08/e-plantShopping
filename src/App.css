@@ -174,61 +174,86 @@
   width: 100%;
 }
 
-/* ---- About / Hero ---- */
-.about-page {
+/* ---- Landing Page ---- */
+.landing-page {
   padding: 0;
 }
 
 .hero {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 5rem 4rem;
-  background: var(--gray-100);
+  justify-content: flex-start;
+  min-height: 540px;
+  padding: 6rem 4rem;
+  background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
 }
 .hero-content {
-  max-width: 520px;
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
 }
 .hero-eyebrow {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--green-light);
   margin: 0 0 0.5rem;
 }
 .hero-title {
   font-size: 3rem;
   font-weight: 800;
-  color: var(--black);
+  color: var(--white);
   margin: 0 0 1rem;
   line-height: 1.1;
 }
 .hero-subtitle {
   font-size: 1.1rem;
-  color: var(--gray-600);
+  color: rgba(255, 255, 255, 0.85);
   margin: 0 0 2rem;
   line-height: 1.6;
 }
-.hero-visual {
-  flex-shrink: 0;
-}
-.hero-plant-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-.big-plant {
-  font-size: 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100px;
-  height: 100px;
+.btn-hero {
   background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
+  color: var(--green);
+  border-color: var(--white);
+  font-size: 1rem;
+  padding: 0.75rem 2rem;
+}
+.btn-hero:hover {
+  background: var(--green-pale);
+  border-color: var(--green-pale);
+}
+
+/* About section on landing */
+.about-section {
+  padding: 3rem 4rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.about-intro {
+  margin-bottom: 2rem;
+}
+.about-intro h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--black);
+  margin: 0 0 0.5rem;
+}
+.about-intro p {
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 0;
 }
 
 .features {
@@ -593,15 +618,14 @@
 }
 @media (max-width: 768px) {
   .hero {
-    flex-direction: column;
-    padding: 3rem 1.5rem;
-    text-align: center;
+    padding: 4rem 1.5rem;
+    min-height: 420px;
   }
   .hero-title {
     font-size: 2.2rem;
   }
-  .hero-visual {
-    display: none;
+  .about-section {
+    padding: 2rem 1.5rem;
   }
   .features {
     grid-template-columns: 1fr;
